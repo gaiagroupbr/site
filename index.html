@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaia Sublime | Beleza Consciente e Cuidado Capilar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde-escuro:#3F5B44;
+    --verde-salvia:#8AA88A;
+    --creme:#F4F1EA;
+    --creme-2:#EAE4D6;
+    --terracota:#C08A4E;
+    --texto:#2B2B24;
+    --branco:#FFFDF9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--creme);
+    color:var(--texto);
+    font-family:'Jost',sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    color:var(--verde-escuro);
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1120px;margin:0 auto;padding:0 24px;}
+
+  /* HEADER */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(244,241,234,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--creme-2);
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 24px;max-width:1120px;margin:0 auto;
+  }
+  .logo{display:flex;align-items:center;}
+  .logo img{height:44px;width:auto;object-fit:contain;}
+  nav ul{display:flex;gap:32px;list-style:none;font-size:0.95rem;}
+  nav a{border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .2s;}
+  nav a:hover{border-color:var(--terracota);}
+  .btn-wpp{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--verde-escuro);color:var(--branco);
+    padding:11px 20px;border-radius:100px;font-size:0.9rem;
+    transition:background .2s;
+  }
+  .btn-wpp:hover{background:#324a38;}
+  .menu-toggle{display:none;background:none;border:none;font-size:1.6rem;color:var(--verde-escuro);cursor:pointer;}
+
+  /* HERO */
+  .hero{
+    padding:80px 0 60px;
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;
+  }
+  .hero-eyebrow{
+    text-transform:uppercase;letter-spacing:2px;font-size:0.78rem;
+    color:var(--terracota);font-weight:500;margin-bottom:16px;display:block;
+  }
+  .hero h1{font-size:clamp(2.2rem,4.5vw,3.4rem);line-height:1.1;margin-bottom:20px;}
+  .hero p{font-size:1.05rem;max-width:480px;margin-bottom:32px;color:#4A4A3E;}
+  .hero-ctas{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--terracota);color:var(--branco);padding:15px 28px;
+    border-radius:100px;font-size:0.95rem;font-weight:500;
+    display:inline-flex;align-items:center;gap:8px;transition:transform .2s,box-shadow .2s;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(192,138,78,.35);}
+  .btn-ghost{
+    border:1px solid var(--verde-escuro);color:var(--verde-escuro);padding:15px 28px;
+    border-radius:100px;font-size:0.95rem;
+  }
+  .hero-visual{
+    position:relative;background:var(--creme-2);border-radius:24px;
+    aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .hero-visual img{width:100%;height:100%;object-fit:cover;}
+  .free-shipping-bar{
+    background:var(--verde-escuro);color:var(--branco);text-align:center;
+    font-size:0.85rem;padding:10px;letter-spacing:0.3px;
+  }
+  .free-shipping-bar strong{color:#E8D3B0;}
+
+  /* COMPROMISSOS */
+  .compromissos{padding:70px 0;background:var(--branco);}
+  .section-head{text-align:center;max-width:640px;margin:0 auto 48px;}
+  .section-head span.eyebrow{
+    text-transform:uppercase;letter-spacing:2px;font-size:0.78rem;color:var(--terracota);font-weight:500;
+  }
+  .section-head h2{font-size:2.1rem;margin-top:10px;}
+  .compromissos-grid{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:20px;
+  }
+  .compromisso-card{
+    background:var(--creme);border-radius:16px;padding:26px 20px;text-align:center;
+  }
+  .compromisso-card .icon{font-size:1.8rem;margin-bottom:12px;}
+  .compromisso-card h3{font-size:1rem;margin-bottom:8px;}
+  .compromisso-card p{font-size:0.86rem;color:#5A5A4C;}
+
+  /* SOBRE */
+  .sobre{padding:80px 0;display:grid;grid-template-columns:0.85fr 1.15fr;gap:56px;align-items:center;}
+  .sobre-img{border-radius:24px;overflow:hidden;aspect-ratio:1/1;background:var(--creme-2);}
+  .sobre-img img{width:100%;height:100%;object-fit:cover;}
+  .sobre-text p{margin-bottom:16px;color:#4A4A3E;font-size:1.02rem;}
+
+  /* PRODUTOS */
+  .produtos{padding:80px 0;background:var(--branco);}
+  .tabs{display:flex;justify-content:center;gap:12px;margin-bottom:44px;flex-wrap:wrap;}
+  .tab-btn{
+    padding:10px 22px;border-radius:100px;border:1px solid var(--verde-salvia);
+    font-size:0.88rem;background:transparent;cursor:pointer;color:var(--verde-escuro);
+    transition:all .2s;
+  }
+  .tab-btn.active,.tab-btn:hover{background:var(--verde-escuro);color:var(--branco);border-color:var(--verde-escuro);}
+  .grid-produtos{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px;
+  }
+  .produto-card{
+    background:var(--creme);border-radius:18px;overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;
+  }
+  .produto-card:hover{transform:translateY(-6px);box-shadow:0 18px 32px rgba(63,91,68,.14);}
+  .produto-img{aspect-ratio:1/1;background:var(--creme-2);overflow:hidden;}
+  .produto-img img{width:100%;height:100%;object-fit:cover;}
+  .produto-info{padding:18px 18px 22px;display:flex;flex-direction:column;gap:8px;flex:1;}
+  .produto-info h3{font-size:0.98rem;font-family:'Jost',sans-serif;font-weight:500;color:var(--texto);min-height:44px;}
+  .produto-preco{margin-top:auto;}
+  .produto-preco .preco{font-family:'Fraunces',serif;font-size:1.3rem;color:var(--verde-escuro);}
+  .produto-preco .parcelas{font-size:0.75rem;color:#7A7A6C;display:block;margin-top:2px;}
+  .btn-produto{
+    margin-top:12px;background:#25D366;color:var(--branco);text-align:center;
+    padding:11px;border-radius:10px;font-size:0.85rem;font-weight:500;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    transition:background .2s;
+  }
+  .btn-produto:hover{background:#1eb959;}
+
+  /* FAIXA CTA */
+  .cta-faixa{
+    background:var(--verde-escuro);color:var(--branco);padding:56px 0;text-align:center;
+  }
+  .cta-faixa h2{color:var(--branco);font-size:1.9rem;margin-bottom:14px;}
+  .cta-faixa p{color:#D8E0D9;max-width:520px;margin:0 auto 28px;}
+  .cta-faixa .btn-primary{background:var(--terracota);}
+
+  /* FOOTER */
+  footer{background:#2B3A2E;color:#D8E0D9;padding:60px 0 24px;}
+  .footer-grid{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;
+  }
+  footer h4{color:var(--branco);font-size:0.95rem;margin-bottom:16px;font-family:'Jost',sans-serif;font-weight:500;letter-spacing:0.5px;}
+  footer p, footer li{font-size:0.88rem;color:#B9C4BA;margin-bottom:8px;}
+  footer ul{list-style:none;}
+  footer a:hover{color:var(--branco);}
+  .footer-logo{font-family:'Fraunces',serif;font-size:1.4rem;color:var(--branco);margin-bottom:14px;}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    font-size:0.78rem;color:#8FA091;
+  }
+  .whats-float{
+    position:fixed;bottom:24px;right:24px;background:#25D366;color:#fff;
+    width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:1.6rem;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:60;
+  }
+
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr;padding-top:40px;}
+    .hero-visual{order:-1;aspect-ratio:16/9;}
+    .compromissos-grid{grid-template-columns:repeat(2,1fr);}
+    .sobre{grid-template-columns:1fr;}
+    .grid-produtos{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    nav{display:none;}
+    .menu-toggle{display:block;}
+  }
+</style>
+</head>
+<body>
+
+<div class="free-shipping-bar">Frete grátis nas compras acima de <strong>R$150</strong> — combine o frete direto pelo WhatsApp</div>
+
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo"><img src="https://cdn.awsli.com.br/2722/2722802/arquivos/logo-png-gaia.png" alt="Gaia Sublime"></a>
+    <nav>
+      <ul>
+        <li><a href="produtos.html">Catálogo</a></li>
+        <li><a href="sobre.html">Quem Somos</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <a class="btn-wpp" href="https://wa.me/5511917886587?text=Ol%C3%A1!%20Quero%20conhecer%20os%20produtos%20Gaia%20Sublime." target="_blank">
+      💬 Falar no WhatsApp
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;width:100%;">
+    <div>
+      <span class="hero-eyebrow">Beleza consciente · Cuidado capilar</span>
+      <h1>A verdadeira beleza nasce da harmonia entre corpo, mente e natureza.</h1>
+      <p>Fórmulas veganas, cruelty-free e livres de formol, parabenos e petrolatos. Cuidamos do seu cabelo com ativos naturais e você compra direto com a gente, sem burocracia, pelo WhatsApp.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="https://wa.me/5511917886587?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20Gaia%20Sublime." target="_blank">Comprar pelo WhatsApp →</a>
+        <a class="btn-ghost" href="produtos.html">Ver produtos</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://cdn.awsli.com.br/1920x1920/2722/2722802/banner/banner-centro-de-est-tica-promocional-minimalista-amarillo-marron--1920-x-430-px-3pvgs3tbqm.png" alt="Gaia Sublime - produtos profissionais">
+    </div>
+  </div>
+</section>
+
+<section class="compromissos" id="sobre">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Nossos compromissos</span>
+      <h2>Feito com respeito ao seu cabelo e ao planeta</h2>
+    </div>
+    <div class="compromissos-grid">
+      <div class="compromisso-card">
+        <div class="icon">🌿</div>
+        <h3>Fórmulas limpas</h3>
+        <p>Livres de substâncias agressivas, respeitando a saúde do cabelo e o meio ambiente.</p>
+      </div>
+      <div class="compromisso-card">
+        <div class="icon">🐰</div>
+        <h3>100% veganos</h3>
+        <p>Sem componentes de origem animal, do início ao fim da fórmula.</p>
+      </div>
+      <div class="compromisso-card">
+        <div class="icon">🚫</div>
+        <h3>Cruelty-free</h3>
+        <p>Nossos produtos não são testados em animais.</p>
+      </div>
+      <div class="compromisso-card">
+        <div class="icon">♻️</div>
+        <h3>Sustentáveis</h3>
+        <p>Práticas responsáveis em todas as etapas de produção.</p>
+      </div>
+      <div class="compromisso-card">
+        <div class="icon">✅</div>
+        <h3>Sem químicos pesados</h3>
+        <p>Fórmulas livres de petrolatos, parabenos e formol.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sobre">
+  <div class="container" style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:56px;align-items:center;">
+    <div class="sobre-img">
+      <img src="https://cdn.awsli.com.br/2722/2722802/arquivos/estimulante-de-novos-fios--28-.png" alt="Gaia Sublime">
+    </div>
+    <div class="sobre-text">
+      <span class="hero-eyebrow">Quem somos</span>
+      <h2>Gaia Sublime</h2>
+      <p>Somos uma marca comprometida com a beleza consciente e o cuidado capilar. Acreditamos que a verdadeira beleza vem da harmonia entre o corpo, a mente e a natureza.</p>
+      <p>Por isso desenvolvemos fórmulas exclusivas baseadas em ativos naturais, veganas e cruelty-free, livres de formol e outros produtos químicos agressivos, para promover o bem-estar e a saúde do seu cabelo de forma gentil e natural.</p>
+      <a class="btn-primary" href="https://wa.me/5511917886587?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20Gaia%20Sublime." target="_blank">Fale com a gente →</a>
+    </div>
+  </div>
+</section>
+
+<section class="produtos" id="crescimento">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Catálogo</span>
+      <h2>Nossos produtos</h2>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-filtro="todos">Todos</button>
+      <button class="tab-btn" data-filtro="crescimento">Crescimento Capilar</button>
+      <button class="tab-btn" data-filtro="diarios">Cuidados Diários</button>
+    </div>
+
+    <div class="grid-produtos" id="grid-produtos">
+
+      <div class="produto-card" data-cat="diarios">
+        <div class="produto-img"><img src="https://cdn.awsli.com.br/300x300/2722/2722802/produto/326421122/whatsapp-image-2026-01-30-at-11-45-56-zaabzxnssh.jpeg" alt="Leave-in Termoprotetor"></div>
+        <div class="produto-info">
+          <h3>Leave-in Vegano Termoprotetor 200ml</h3>
+          <div class="produto-preco">
+            <span class="preco">R$ 44,50</span>
+            <span class="parcelas">3x de R$ 14,83 sem juros ou R$ 43,61 no Pix</span>
+          </div>
+          <a class="btn-produto" target="_blank" href="https://wa.me/5511917886587?text=Ol%C3%A1!%20Quero%20comprar%20o%20Leave-in%20Vegano%20Termoprotetor%20200ml%20(R%24%2044,50).">💬 Comprar no WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="produto-card" data-cat="crescimento">
+        <div class="produto-img"><img src="https://cdn.awsli.com.br/300x300/2722/2722802/produto/325431182/kit-bioplastia--5--x5k3zk248y.png" alt="Kit Shampoo e Máscara Bio Therapy"></div>
+        <div class="produto-info">
+          <h3>Kit Shampoo e Máscara Bio Therapy Crescimento 300ml</h3>
+          <div class="produto-preco">
+            <span class="preco">R$ 105,70</span>
+            <span class="parcelas">3x de R$ 35,23 sem juros ou R$ 103,59 no Pix</span>
+          </div>
+          <a class="btn-produto" target="_blank" href="https://wa.me/5511917886587?text=Ol%C3%A1!%20Quero%20comprar%20o%20Kit%20Shampoo%20e%20M%C3%A1scara%20Bio%20Therapy%20Crescimento%20300ml%20(R%24%20105,70).">💬 Comprar no WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="produto-card" data-cat="diarios">
+        <div class="produto-img"><img src="https://cdn.awsli.com.br/300x300/2722/2722802/produto/325425236/whatsapp-image-2026-01-30-at-11-47-06-6qfrdjz5j8.jpeg" alt="Oil Repair"></div>
+        <div class="produto-info">
+          <h3>Oil Repair 30ml — Óleo Reparador</h3>
+          <div class="produto-preco">
+            <span class="preco">R$ 43,50</span>
+            <span class="parcelas">3x de R$ 14,50 sem juros ou R$ 42,63 no Pix</span>
+          </div>
+          <a class="btn-produto" target="_blank" href="https://wa.me/5511917886587?text=Ol%C3%A1!%20Quero%20comprar%20o%20Oil%20Repair%2030ml%20(R%24%2043,50).">💬 Comprar no WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="produto-card" data-cat="crescimento">
+        <div class="produto-img"><img src="https://cdn.awsli.com.br/300x300/2722/2722802/produto/325267519/chatgpt-image-3-feb-2026-03_18_31-p-m-cd2qtmigjd.png" alt="Kit Crescimento Bio Therapy"></div>
+        <div class="produto-info">
+          <h3>Kit Crescimento Bio Therapy (Shampoo, Máscara, Tônico)</h3>
+          <div class="produto-preco">
+            <span class="preco">R$ 140,00</span>
+            <span class="parcelas">3x de R$ 46,66 sem juros ou R$ 137,20 no Pix</span>
+          </div>
+          <a class="btn-produto" target="_blank" href="https://wa.me/5511917886587?text=Ol%C3%A1!%20Quero%20comprar%20o%20Kit%20Crescimento%20Bio%20Therapy%20(Shampoo%2C%20M%C3%A1scara%2C%20T%C3%B4nico)%20(R%24%20140,00).">💬 Comprar no WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="produto-card" data-cat="crescimento">
+        <div class="produto-img"><img src="https://cdn.awsli.com.br/300x300/2722/2722802/produto/325255564/kit-bioplastia-6-m0kw8puspi.jpg" alt="Tônico Crescimento Bio Therapy"></div>
+        <div class="produto-info">
+          <h3>Tônico Crescimento Bio Therapy 60ml</h3>
+          <div class="produto-preco">
+            <span class="preco">R$ 39,00</span>
+            <span class="parcelas">3x de R$ 13,00 sem juros ou R$ 38,22 no Pix</span>
+          </div>
+          <a class="btn-produto" target="_blank" href="https://wa.me/5511917886587?text=Ol%C3%A1!%20Quero%20comprar%20o%20T%C3%B4nico%20Crescimento%20Bio%20Therapy%2060ml%20(R%24%2039,00).">💬 Comprar no WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="produto-card" data-cat="crescimento">
+        <div class="produto-img"><img src="https://cdn.awsli.com.br/300x300/2722/2722802/produto/325253054/kit-bioplastia-1-xh9uvmufs2.jpg" alt="Máscara Crescimento Bio Therapy"></div>
+        <div class="produto-info">
+          <h3>Máscara Crescimento Bio Therapy 300ml</h3>
+          <div class="produto-preco">
+            <span class="preco">R$ 57,90</span>
+            <span class="parcelas">3x de R$ 19,30 sem juros ou R$ 56,74 no Pix</span>
+          </div>
+          <a class="btn-produto" target="_blank" href="https://wa.me/5511917886587?text=Ol%C3%A1!%20Quero%20comprar%20a%20M%C3%A1scara%20Crescimento%20Bio%20Therapy%20300ml%20(R%24%2057,90).">💬 Comprar no WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="produto-card" data-cat="crescimento">
+        <div class="produto-img"><img src="https://cdn.awsli.com.br/300x300/2722/2722802/produto/325249417/kit-bioplastia-1-5bs9pgitq9.png" alt="Shampoo Crescimento Bio Therapy"></div>
+        <div class="produto-info">
+          <h3>Shampoo Crescimento Bio Therapy</h3>
+          <div class="produto-preco">
+            <span class="preco">R$ 54,90</span>
+            <span class="parcelas">3x de R$ 18,30 sem juros ou R$ 53,80 no Pix</span>
+          </div>
+          <a class="btn-produto" target="_blank" href="https://wa.me/5511917886587?text=Ol%C3%A1!%20Quero%20comprar%20o%20Shampoo%20Crescimento%20Bio%20Therapy%20(R%24%2054,90).">💬 Comprar no WhatsApp</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="cta-faixa">
+  <div class="container">
+    <h2>Ficou com dúvida sobre qual produto escolher?</h2>
+    <p>Fale direto com a Gaia Sublime pelo WhatsApp e receba recomendação personalizada para o seu tipo de cabelo.</p>
+    <a class="btn-primary" href="https://wa.me/5511917886587?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20para%20escolher%20um%20produto%20Gaia%20Sublime." target="_blank">Falar com a Gaia Sublime →</a>
+  </div>
+</section>
+
+<footer id="contato">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><img src="https://cdn.awsli.com.br/2722/2722802/arquivos/logo-png-gaia.png" alt="Gaia Sublime" style="height:52px;width:auto;background:#F4F1EA;padding:6px 10px;border-radius:10px;"></div>
+        <p>Marca comprometida com a beleza consciente e o cuidado capilar. Fórmulas veganas, cruelty-free, livres de formol, parabenos e petrolatos.</p>
+      </div>
+      <div>
+        <h4>Categorias</h4>
+        <ul>
+          <li><a href="produtos.html">Crescimento Capilar</a></li>
+          <li><a href="produtos.html">Cuidados Diários</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="sobre.html">Quem Somos</a></li>
+          <li><a href="faq.html">Perguntas Frequentes</a></li>
+          <li><a href="trocas-devolucoes.html">Política de Trocas e Devoluções</a></li>
+          <li><a href="privacidade.html">Política de Privacidade</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li>📞 (11) 91788-6587</li>
+          <li>✉️ gaiagroup.br@gmail.com</li>
+          <li><a href="https://instagram.com/gaiasublime" target="_blank">Instagram</a></li>
+          <li><a href="https://facebook.com/profile.php?id=61557933183752" target="_blank">Facebook</a></li>
+          <li><a href="https://youtube.com.br/@GaiaSublime" target="_blank">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Gaia Group · CNPJ: 53.012.141/0001-90</span>
+      <span>© 2026 Gaia Sublime. Todos os direitos reservados.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="whats-float" href="https://wa.me/5511917886587?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20Gaia%20Sublime." target="_blank">💬</a>
+
+<script>
+  document.querySelectorAll('.tab-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const filtro = btn.dataset.filtro;
+      document.querySelectorAll('.produto-card').forEach(card=>{
+        card.style.display = (filtro==='todos' || card.dataset.cat===filtro) ? 'flex' : 'none';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

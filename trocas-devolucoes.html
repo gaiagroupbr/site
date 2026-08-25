@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Política de Trocas e Devoluções | Gaia Sublime</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde-escuro:#3F5B44; --verde-salvia:#8AA88A; --creme:#F4F1EA; --creme-2:#EAE4D6;
+  --terracota:#C08A4E; --texto:#2B2B24; --branco:#FFFDF9;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--creme);color:var(--texto);font-family:'Jost',sans-serif;line-height:1.6;}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:500;color:var(--verde-escuro);}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+.container{max-width:1120px;margin:0 auto;padding:0 24px;}
+header{position:sticky;top:0;z-index:50;background:rgba(244,241,234,0.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--creme-2);}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;max-width:1120px;margin:0 auto;}
+.logo{display:flex;align-items:center;}
+.logo img{height:44px;width:auto;object-fit:contain;}
+nav ul{display:flex;gap:32px;list-style:none;font-size:0.95rem;}
+nav a{border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .2s;}
+nav a:hover, nav a.active{border-color:var(--terracota);}
+.btn-wpp{display:inline-flex;align-items:center;gap:8px;background:var(--verde-escuro);color:var(--branco);padding:11px 20px;border-radius:100px;font-size:0.9rem;transition:background .2s;}
+.btn-wpp:hover{background:#324a38;}
+.free-shipping-bar{background:var(--verde-escuro);color:var(--branco);text-align:center;font-size:0.85rem;padding:10px;letter-spacing:0.3px;}
+.free-shipping-bar strong{color:#E8D3B0;}
+.page-hero{padding:56px 0 40px;text-align:center;}
+.page-hero span.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:0.78rem;color:var(--terracota);font-weight:500;}
+.page-hero h1{font-size:clamp(1.9rem,4vw,2.6rem);margin-top:10px;}
+.content-block{background:var(--branco);border-radius:20px;padding:44px;margin:0 0 60px;}
+.content-block h2{font-size:1.4rem;margin:28px 0 12px;}
+.content-block h2:first-child{margin-top:0;}
+.content-block p{color:#4A4A3E;margin-bottom:14px;font-size:1rem;}
+.content-block ul{margin:0 0 14px 20px;color:#4A4A3E;}
+.content-block li{margin-bottom:6px;}
+.faq-item{border-bottom:1px solid var(--creme-2);padding:20px 0;}
+.faq-item:last-child{border-bottom:none;}
+.faq-item h3{font-size:1.02rem;margin-bottom:8px;color:var(--verde-escuro);}
+.faq-item p{color:#4A4A3E;font-size:0.96rem;}
+.btn-primary{background:var(--terracota);color:var(--branco);padding:15px 28px;border-radius:100px;font-size:0.95rem;font-weight:500;display:inline-flex;align-items:center;gap:8px;transition:transform .2s,box-shadow .2s;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(192,138,78,.35);}
+.tabs{display:flex;justify-content:center;gap:12px;margin-bottom:44px;flex-wrap:wrap;}
+.tab-btn{padding:10px 22px;border-radius:100px;border:1px solid var(--verde-salvia);font-size:0.88rem;background:transparent;cursor:pointer;color:var(--verde-escuro);transition:all .2s;}
+.tab-btn.active,.tab-btn:hover{background:var(--verde-escuro);color:var(--branco);border-color:var(--verde-escuro);}
+.grid-produtos{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:60px;}
+.produto-card{background:var(--branco);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;}
+.produto-card:hover{transform:translateY(-6px);box-shadow:0 18px 32px rgba(63,91,68,.14);}
+.produto-img{aspect-ratio:1/1;background:var(--creme-2);overflow:hidden;}
+.produto-img img{width:100%;height:100%;object-fit:cover;}
+.produto-info{padding:18px 18px 22px;display:flex;flex-direction:column;gap:8px;flex:1;}
+.produto-info h3{font-size:0.98rem;font-family:'Jost',sans-serif;font-weight:500;color:var(--texto);min-height:44px;}
+.produto-preco{margin-top:auto;}
+.produto-preco .preco{font-family:'Fraunces',serif;font-size:1.3rem;color:var(--verde-escuro);}
+.produto-preco .parcelas{font-size:0.75rem;color:#7A7A6C;display:block;margin-top:2px;}
+.btn-produto{margin-top:12px;background:#25D366;color:var(--branco);text-align:center;padding:11px;border-radius:10px;font-size:0.85rem;font-weight:500;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .2s;}
+.btn-produto:hover{background:#1eb959;}
+footer{background:#2B3A2E;color:#D8E0D9;padding:60px 0 24px;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+footer h4{color:var(--branco);font-size:0.95rem;margin-bottom:16px;font-family:'Jost',sans-serif;font-weight:500;letter-spacing:0.5px;}
+footer p, footer li{font-size:0.88rem;color:#B9C4BA;margin-bottom:8px;}
+footer ul{list-style:none;}
+footer a:hover{color:var(--branco);}
+.footer-logo img{height:52px;width:auto;background:#F4F1EA;padding:6px 10px;border-radius:10px;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:0.78rem;color:#8FA091;}
+.whats-float{position:fixed;bottom:24px;right:24px;background:#25D366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:60;}
+@media(max-width:900px){
+  .grid-produtos{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  nav{display:none;}
+  .content-block{padding:28px;}
+}
+</style>
+</head>
+<body>
+
+<div class="free-shipping-bar">Frete gr&aacute;tis nas compras acima de <strong>R$150</strong> &mdash; combine o frete direto pelo WhatsApp</div>
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo"><img src="https://cdn.awsli.com.br/2722/2722802/arquivos/logo-png-gaia.png" alt="Gaia Sublime"></a>
+    <nav>
+      <ul>
+        <li><a href="produtos.html">Cat&aacute;logo</a></li>
+        <li><a href="sobre.html">Quem Somos</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="index.html#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <a class="btn-wpp" href="https://wa.me/5511917886587?text=Ol%C3%A1!%20Quero%20conhecer%20os%20produtos%20Gaia%20Sublime." target="_blank">
+      &#128172; Falar no WhatsApp
+    </a>
+  </div>
+</header>
+
+<section class="page-hero container">
+  <span class="eyebrow">Institucional</span>
+  <h1>Pol&iacute;tica de Trocas e Devolu&ccedil;&otilde;es</h1>
+</section>
+<div class="container">
+  <div class="content-block">
+    <h2>Prazo para solicita&ccedil;&atilde;o</h2>
+    <p>Voc&ecirc; pode solicitar troca ou devolu&ccedil;&atilde;o em at&eacute; 7 dias corridos ap&oacute;s o recebimento do produto, conforme o C&oacute;digo de Defesa do Consumidor (direito de arrependimento em compras online).</p>
+
+    <h2>Condi&ccedil;&otilde;es para troca ou devolu&ccedil;&atilde;o</h2>
+    <ul>
+      <li>Produto lacrado, sem uso e na embalagem original.</li>
+      <li>Nota fiscal ou comprovante de compra.</li>
+      <li>Em caso de defeito de fabrica&ccedil;&atilde;o, o produto pode ser trocado mesmo j&aacute; utilizado, mediante an&aacute;lise.</li>
+    </ul>
+
+    <h2>Como solicitar</h2>
+    <p>Toda solicita&ccedil;&atilde;o &eacute; feita diretamente pelo WhatsApp. Informe o n&uacute;mero do pedido, o motivo da troca ou devolu&ccedil;&atilde;o e fotos do produto, se aplic&aacute;vel. Nossa equipe orienta os pr&oacute;ximos passos, incluindo o envio do produto de volta.</p>
+
+    <h2>Reembolso</h2>
+    <p>Ap&oacute;s recebermos e analisarmos o produto devolvido, o reembolso &eacute; feito pelo mesmo meio de pagamento utilizado na compra, em at&eacute; 10 dias &uacute;teis.</p>
+
+    <h2>Custos de frete na devolu&ccedil;&atilde;o</h2>
+    <p>Em caso de arrependimento, o custo do frete de devolu&ccedil;&atilde;o &eacute; do cliente. Em caso de defeito ou erro no envio, o custo &eacute; da Gaia Sublime.</p>
+
+    <a class="btn-primary" href="https://wa.me/5511917886587?text=Ol%C3%A1!%20Quero%20solicitar%20uma%20troca%20ou%20devolu%C3%A7%C3%A3o." target="_blank" style="margin-top:16px;">Solicitar troca/devolu&ccedil;&atilde;o &rarr;</a>
+  </div>
+</div>
+
+<footer id="contato">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><img src="https://cdn.awsli.com.br/2722/2722802/arquivos/logo-png-gaia.png" alt="Gaia Sublime"></div>
+        <p>Marca comprometida com a beleza consciente e o cuidado capilar. F&oacute;rmulas veganas, cruelty-free, livres de formol, parabenos e petrolatos.</p>
+      </div>
+      <div>
+        <h4>Categorias</h4>
+        <ul>
+          <li><a href="produtos.html">Crescimento Capilar</a></li>
+          <li><a href="produtos.html">Cuidados Di&aacute;rios</a></li>
+          <li><a href="produtos.html">Alisamento Vegano</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="sobre.html">Quem Somos</a></li>
+          <li><a href="faq.html">Perguntas Frequentes</a></li>
+          <li><a href="trocas-devolucoes.html">Pol&iacute;tica de Trocas e Devolu&ccedil;&otilde;es</a></li>
+          <li><a href="privacidade.html">Pol&iacute;tica de Privacidade</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li>&#128222; (11) 91788-6587</li>
+          <li>&#9993;&#65039; gaiagroup.br@gmail.com</li>
+          <li><a href="https://instagram.com/gaiasublime" target="_blank">Instagram</a></li>
+          <li><a href="https://facebook.com/profile.php?id=61557933183752" target="_blank">Facebook</a></li>
+          <li><a href="https://youtube.com.br/@GaiaSublime" target="_blank">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Gaia Group &middot; CNPJ: 53.012.141/0001-90</span>
+      <span>&copy; 2026 Gaia Sublime. Todos os direitos reservados.</span>
+    </div>
+  </div>
+</footer>
+<a class="whats-float" href="https://wa.me/5511917886587?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20Gaia%20Sublime." target="_blank">&#128172;</a>
+</body>
+</html>
